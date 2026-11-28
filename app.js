@@ -11,7 +11,7 @@ function getLang() { try { const l = localStorage.getItem('suite_lang'); return 
 let S = load();
 function defaults() {
   const ing = {}; ING.forEach(i => ing[i.id] = { enabled: !i.disabled, min: i.min, max: i.max, price: i.price, local: false });
-  return { route: 'work', stageId: 'broiler_starter', qty: 1000, currency: 'usd', basis: 'asfed', plantP: 0.35, name: '', ing, formula: null, manual: null, opt: null, alts: null, saved: [], scenarios: [], priceHist: [], scn: { id: 'corn', mode: 'pct', val: 10, res: null }, market: {}, inv: {}, useInv: false, conv: { c: 'corn', v: 450 }, landed: { id: 'sbm44', fob: 400, freight: 45, ins: 2, port: 12, customs: 0, inland: 15, other: 5 }, sub: { id: 'corn', res: null } };
+  return { route: 'work', stageId: 'broiler_starter', qty: 1000, currency: 'usd', basis: 'asfed', plantP: 0.35, name: '', ing, formula: null, manual: null, opt: null, alts: null, saved: [], scenarios: [], priceHist: [], scn: { id: 'corn', mode: 'pct', val: 10, res: null }, market: {}, inv: {}, useInv: false, conv: { c: 'corn', v: 450 }, landed: { id: 'sbm44', fob: 400, freight: 45, ins: 2, port: 12, customs: 0, inland: 15, other: 5 }, sub: { id: 'corn', res: null }, reqSp: 'poultry' };
 }
 function load() {
   const d = defaults();
@@ -107,7 +107,7 @@ function viewWork() {
   const cpPerTon = a.cp > 0 ? cm / (a.cp / 100) : null;
   const dmAdj = k => v => v;
   // left panel
-  const stageOpts = STG.map(s => `<option value="${s.id}" ${s.id === S.stageId ? 'selected' : ''}>${esc(L(s))}</option>`).join('');
+  const stageOpts = STG.filter(s => s.formulable !== false).map(s => `<option value="${s.id}" ${s.id === S.stageId ? 'selected' : ''}>${esc(L(s))}</option>`).join('');
   const reqRows = ROWS.map(([k, u]) => { const r = st.req[k]; if (!r) return ''; const val = r.min != null ? r.min : r.max; return `<tr><td>${esc(t('p_' + k))}</td><td class="n"><input class="in sm" data-act="req" data-k="${k}" data-b="${r.min != null ? 'min' : 'max'}" value="${val}"></td><td class="u">${r.min != null ? '≥' : '≤'} ${k === 'me' ? t('unit_me') : '%'}</td></tr>`; }).join('');
   const left = `<section class="card"><h3>${esc(t('animal'))}</h3>
    <label class="fl">${esc(t('fname'))}<input class="in" data-act="name" value="${esc(S.name)}" placeholder="${esc(L(st))}"></label>
@@ -202,9 +202,25 @@ function viewMat() {
   <div class="scroll"><table class="tb sm"><thead><tr><th>${esc(t('ingredient'))}</th><th>${esc(t('category'))}</th><th>DM%</th><th>CP%</th><th>CF%</th><th>EE%</th><th>Ca%</th><th>P%</th><th>Lys%</th><th>ME kcal/kg</th><th>${esc(t('price'))}</th><th>${esc(t('verification'))}</th><th>${esc(t('source'))}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 function viewReq() {
-  const rows = STG.map(s => `<tr><td><b>${esc(L(s))}</b></td>${['cp', 'me', 'cf', 'ca', 'avp', 'na', 'lys', 'met', 'metcys', 'thr', 'trp', 'val'].map(k => `<td class="n">${s.req[k] ? (s.req[k].min != null ? s.req[k].min : '≤' + s.req[k].max) : '-'}</td>`).join('')}<td class="srcc"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(L({ en: s.src, ar: srcAr(s) }).slice(0, 150))}</a></td></tr>`).join('');
-  return `<section class="card"><h3>${esc(t('req_title'))}: ${esc(t('poultry'))}</h3><div class="scroll"><table class="tb sm"><thead><tr><th>${esc(t('animal'))}</th><th>CP%</th><th>ME</th><th>CF%max</th><th>Ca%</th><th>avP%</th><th>Na%</th><th>Lys%</th><th>Met%</th><th>M+C%</th><th>Thr%</th><th>Trp%</th><th>Val%</th><th>${esc(t('source'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="note">${esc(t('stage_pending'))}</p><p class="note">${esc(t('cf_assump'))}</p></section>`;
+  const sps = D.reqSpecies || [{ id: 'poultry', en: 'Poultry', ar: '\u062f\u0648\u0627\u062c\u0646', cols: [], formulable: true }];
+  const sp = sps.find(x => x.id === S.reqSp) || sps[0];
+  const tabs = sps.map(x => `<button class="btn ${x.id === sp.id ? 'gold' : ''}" data-act="reqsp" data-v="${x.id}">${esc(L(x))}</button>`).join('');
+  const list = STG.filter(s => s.species === sp.id);
+  const head = sp.cols.map(c => `<th>${esc(t(c.lab || ('p_' + c.k)))}<br><small class="muted">${esc(c.u || '')}</small></th>`).join('');
+  const rows = list.map(s => `<tr><td><b>${esc(L(s))}</b>${s.intake ? '<br><small class="muted">' + esc(s.intake) + '</small>' : ''}</td>${sp.cols.map(c => {
+    const r = s.req[c.k]; if (!r) return '<td class="n">-</td>';
+    const txt = '<span dir="ltr">' + ((r.min != null && r.max != null) ? fx(r.min, 2) + ' - ' + fx(r.max, 2) : (r.min != null ? fx(r.min, 2) : '&le; ' + fx(r.max, 2))) + '</span>';
+    const dv = s.verified && s.verified[c.k] === 'derived';
+    return `<td class="n">${txt}${dv ? '<sup class="warnt" title="' + esc(t('req_derived_note')) + '">*</sup>' : ''}</td>`;
+  }).join('')}<td class="srcc"><a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(L({ en: s.src, ar: srcAr(s) }))}">${esc(L(sp.srcShort || { en: s.src, ar: srcAr(s) }))}</a></td></tr>`).join('');
+  const ready = sp.formulable ? `<span class="pill ok">${esc(t('req_ready'))}</span>` : `<span class="pill warn">${esc(t('req_ref'))}</span>`;
+  const dmNote = sp.id === 'poultry' ? '' : `<p class="note">${esc(t('req_dm_note'))}</p>`;
+  const anyDerived = list.some(s => s.verified && Object.keys(s.verified).length);
+  return `<section class="card"><h3>${esc(t('req_title'))} ${ready}</h3>
+  <div class="bar">${tabs}</div>
+  <p class="note">${esc(L(sp.note || { en: '', ar: '' }))}</p>
+  <div class="scroll"><table class="tb sm"><thead><tr><th>${esc(t('animal'))}</th>${head}<th>${esc(t('source'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  ${dmNote}${anyDerived ? `<p class="note"><sup class="warnt">*</sup> ${esc(t('req_derived_note'))}</p>` : ''}<p class="note">${esc(t('req_form_note'))}</p>${sp.id === 'poultry' ? `<p class="note">${esc(t('cf_assump'))}</p>` : ''}</section>`;
 }
 function viewScn() {
   ensureFormula();
@@ -358,6 +374,9 @@ function viewSrc() {
     'الطاقة: AMEn للدجاج اللاحم بميجاجول/كجم مادة جافة من Feedipedia (أغلبها محسوب بمعادلة حسب Feedipedia) × 239.006 × المادة الجافة. عند غياب قيمة اللاحم استُخدمت قيمة الديك البالغ ووُضّح ذلك في الجدول.',
     'الأحماض الأمينية: نسبة من البروتين من Feedipedia × البروتين الخام للمادة (قيم كلية وليست مهضومة، نفس أساس NRC 1994).',
     'الاحتياجات: NRC 1994 (دواجن) عبر جداول Merck Veterinary Manual وPoultry Hub. ما لم يُتحقق منه موضّح (طاقة وصوديوم البياض).',
+    'البلطي: جداول FAO AFFRIS للبلطي النيلي، الجدولان 2 و3 (البروتين والأحماض الأمينية والدهن والألياف والمعادن). قيم الأحماض الأمينية المعروضة هي النسبة المنشورة من البروتين مضروبة في البروتين الخام للمرحلة.',
+    'أبقار الحلوب: NASEM 2021، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين). أبقار التسمين: جدول NRC 1984 عبر دليل منتج الأبقار بجامعة ولاية أوريجون. الأغنام: NRC 1985 عبر خدمة الإرشاد بجامعة ولاية أوريجون، مع تحويل الكالسيوم والفوسفور من جرام/يوم إلى نسبة من المادة الجافة المأكولة.',
+    'احتياجات البلطي والأبقار والأغنام معروضة للمرجعية فقط. التكوين بأقل تكلفة يبقى للدواجن حتى تحصل كل أنواع على قيمة طاقة خاصة بها لكل مادة علف (TDN للمجترات والطاقة القابلة للهضم للأسماك).',
     'الفوسفور المتاح: الفوسفور الكلي × 0.35 للمواد النباتية (NRC: الأشكال المهضومة عادة 30 إلى 40% من الكلي) و100% للمنتجات الحيوانية والمعادن. قابل للتعديل.',
     'الحدود القصوى للإضافة وحد الألياف ونسبة الاحتواء الثابتة للبريمكس: افتراضات قابلة للتعديل وليست من NRC.',
     'الأسعار: أرقام مبدئية للتجربة فقط وليست أسعار سوق. أدخل عروض أسعارك الفعلية قبل الاعتماد على أي نتيجة.',
@@ -369,6 +388,9 @@ function viewSrc() {
     'Energy: broiler AMEn in MJ/kg DM from Feedipedia (mostly equation-derived, per Feedipedia) x 239.006 x DM. Where no broiler value exists the cockerel value is used and flagged.',
     'Amino acids: % of protein (Feedipedia) x crude protein of the ingredient. Total (not digestible) amino acids, the same basis as NRC 1994.',
     'Requirements: NRC 1994 poultry via Merck Veterinary Manual and Poultry Hub tables. Anything not re-verified is flagged (layer ME and sodium).',
+    'Tilapia: FAO AFFRIS Nile tilapia tables 2 and 3 (protein, amino acids, lipid, fibre, minerals). Amino acid values shown are the published % of protein multiplied by the stage crude protein.',
+    'Dairy cattle: NASEM 2021 Nutrient Requirements of Dairy Cattle, 8th revised edition, Table 21-1 (Holstein). Beef cattle: NRC 1984 table via the OSU Cattle Producer Handbook. Sheep: NRC 1985 via OSU Extension, with calcium and phosphorus converted from g/day to % of dry-matter intake.',
+    'Tilapia, dairy, beef and sheep requirements are shown for reference only. Least-cost formulation stays poultry until each species has its own energy value per ingredient (TDN for ruminants, digestible energy for fish).',
     'Available P: total P x 0.35 for plant ingredients (NRC: digestible forms are usually 30 to 40% of total), 100% for animal products and mineral sources. Editable.',
     'Maximum inclusion limits, the crude-fibre cap and the fixed 0.3% premix are assumptions, editable, not NRC values.',
     'Prices: placeholders for demonstration, not market prices. Enter your real quotes before relying on any result.',
@@ -376,7 +398,7 @@ function viewSrc() {
     'Vitamins, enzymes, phytase and interaction effects are not modelled yet. Synthetic amino acids get no energy or protein credit.',
     'No photos in this stage. No server yet: data is saved in your browser only. Final formulas must be reviewed by a qualified animal nutritionist.'];
   return `<section class="card"><h3>${esc(t('src_title'))}</h3><ul class="als">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-  <p class="note"><a href="https://www.feedipedia.org" target="_blank" rel="noopener">Feedipedia</a> · <a href="https://www.merckvetmanual.com/multimedia/table/nutrient-requirements-of-broilers" target="_blank" rel="noopener">Merck Vet Manual: Broilers (NRC 1994)</a> · <a href="https://www.poultryhub.org/content/uploads/2012/05/Nutrient-Requirements-of-Broilers-as-Percentages-or-Units-per-Kilogram-of-Diet-90-percent-dry-matter.pdf" target="_blank" rel="noopener">Poultry Hub NRC table</a></p></section>`;
+  <p class="note"><a href="https://www.feedipedia.org" target="_blank" rel="noopener">Feedipedia</a> · <a href="https://www.merckvetmanual.com/multimedia/table/nutrient-requirements-of-broilers" target="_blank" rel="noopener">Merck Vet Manual: Broilers (NRC 1994)</a> · <a href="https://www.poultryhub.org/content/uploads/2012/05/Nutrient-Requirements-of-Broilers-as-Percentages-or-Units-per-Kilogram-of-Diet-90-percent-dry-matter.pdf" target="_blank" rel="noopener">Poultry Hub NRC table</a> · <a href="https://www.fao.org/fishery/affris/species-profiles/nile-tilapia/nutrients-and-feeding/en/" target="_blank" rel="noopener">FAO AFFRIS: Nile tilapia</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK600587/" target="_blank" rel="noopener">NASEM 2021: Dairy cattle, Table 21-1</a> · <a href="http://osu-wams-blogs-uploads.s3.amazonaws.com/blogs.dir/2753/files/2016/09/300-Nutrient-Requirements-of-Beef-Cattle.pdf" target="_blank" rel="noopener">OSU: Beef cattle (NRC 1984)</a> · <a href="https://extension.oregonstate.edu/catalog/nutrient-requirements-sheep" target="_blank" rel="noopener">OSU Extension: Sheep (NRC 1985)</a></p></section>`;
 }
 
 /* ---- Actions ---- */
@@ -450,6 +472,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
   const a = el.dataset.act, v = el.dataset.v;
   if (a === 'route') S.route = v;
+  else if (a === 'reqsp') S.reqSp = v;
   else if (a === 'lang') { const nl = getLang() === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('suite_lang', nl); } catch (x) { } window.dispatchEvent(new CustomEvent('suite-lang', { detail: nl })); }
   else if (a === 'optimize') optimizeNow();
   else if (a === 'normalize') { ensureFormula(); const tt = Object.values(S.formula).reduce((x, y) => x + y, 0); if (tt > 0) ING.forEach(i => S.formula[i.id] = S.formula[i.id] / tt * 100); S.opt = null; }

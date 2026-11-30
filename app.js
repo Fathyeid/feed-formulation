@@ -27,7 +27,8 @@ const curLabel = () => t(S.currency);
 
 /* ---- Sample formula and helpers ---- */
 const SAMPLE = { corn: 62.8, sbm44: 30, soyoil: 3, limestone: 1.5, dcp: 1.8, salt: 0.3, premix: 0.3, lys: 0.1, met: 0.2 };
-function sampleFormula() { const f = {}; ING.forEach(i => f[i.id] = SAMPLE[i.id] || 0); return f; }
+const SAMPLE_RUM = { maize_silage: 27, berseem_hay: 22, wheat_straw: 8, corn: 20, sbm44: 12, molasses: 3, cgf: 4, limestone: 1.5, dcp: 1, salt: 0.5, premix: 0.5 };
+function sampleFormula() { const st = stage(); const src = (st && st.species && st.species !== 'poultry') ? SAMPLE_RUM : SAMPLE; const f = {}; ING.forEach(i => f[i.id] = src[i.id] || 0); return f; }
 function bounds() { const b = {}; const st = stage(); ING.forEach(i => { const o = S.ing[i.id]; const ov = (st.bounds || {})[i.id]; b[i.id] = { min: o.min, max: (ov && ov.max != null && o.max === i.max) ? ov.max : o.max }; if (S.useInv && i.cat !== 'premix') { const sk = S.inv[i.id] && S.inv[i.id].stock; const cap = sk > 0 ? sk / (S.qty * 1000) * 100 : 0; b[i.id].max = Math.min(b[i.id].max, cap); if (b[i.id].min > b[i.id].max) b[i.id].min = 0; } }); return b; }
 function prices() { const p = {}; ING.forEach(i => p[i.id] = S.ing[i.id].price); return p; }
 function enabled() { return ING.filter(i => S.ing[i.id].enabled); }
@@ -35,12 +36,14 @@ const optP = () => ({ plantPFrac: S.plantP });
 function ensureFormula() { if (!S.formula) { S.formula = sampleFormula(); S.manual = Object.assign({}, S.formula); } }
 function analyseCur(f) { f = f || S.formula; return E.analyse(f, ING, optP()); }
 
-const ROWS = [['cp', '%'], ['me', 'kcal'], ['cf', '%'], ['ee', '%'], ['ca', '%'], ['avp', '%'], ['na', '%'], ['lys', '%'], ['met', '%'], ['metcys', '%'], ['thr', '%'], ['trp', '%'], ['val', '%']];
+const ROWS = [['cp', '%'], ['me', 'kcal'], ['mer', 'Mcal'], ['ndf', '%'], ['cf', '%'], ['ee', '%'], ['ca', '%'], ['avp', '%'], ['p', '%'], ['na', '%'], ['lys', '%'], ['met', '%'], ['metcys', '%'], ['thr', '%'], ['trp', '%'], ['val', '%']];
 function compliance(a) {
   const st = stage(); const out = [];
+  const dmF = (st.basis === 'dm' && a.dm > 0) ? a.dm / 100 : 1;
+  const usable = k => E.CONSTRAINT_KEYS.includes(k) && ING.some(i => E.composition(i, optP())[k] != null);
   ROWS.forEach(([k, u]) => {
-    const r = st.req[k]; if (!r && k !== 'ee') return; if (!r) return;
-    const v = a[k]; let status = 'ok', delta = 0;
+    const r = st.req[k]; if (!r && k !== 'ee') return; if (!r) return; if (!usable(k)) return;
+    const v = a[k] == null ? null : a[k] / dmF; let status = 'ok', delta = 0;
     const tol = 0.0005 * Math.max(1, Math.abs(r.min || r.max));
     if (r.min != null && v < r.min - tol) { status = 'low'; delta = r.min - v; }
     if (r.max != null && v > r.max + tol) { status = 'high'; delta = v - r.max; }
@@ -115,9 +118,10 @@ function viewWork() {
    <div class="g2"><label class="fl">${esc(t('qty'))}<input class="in" data-act="qty" value="${S.qty}"></label>
    <label class="fl">${esc(t('currency'))}<select class="in" data-act="cur">${['usd', 'egp', 'eur'].map(c => `<option value="${c}" ${S.currency === c ? 'selected' : ''}>${t(c)}</option>`).join('')}</select></label></div>
    <label class="fl">${esc(t('basis'))}<select class="in" data-act="basis"><option value="asfed" ${S.basis === 'asfed' ? 'selected' : ''}>${t('asfed')}</option><option value="dm" ${S.basis === 'dm' ? 'selected' : ''}>${t('dm')}</option></select></label>
-   <label class="fl">${esc(t('plantp'))} <small>${esc(t('phosphorus_note'))}</small><input class="in" data-act="plantp" value="${S.plantP}"></label>
+   ${st.basis === 'dm' ? '' : `<label class="fl">${esc(t('plantp'))} <small>${esc(t('phosphorus_note'))}</small><input class="in" data-act="plantp" value="${S.plantP}"></label>`}
+   ${st.minForage != null ? `<label class="fl">${esc(t('min_forage'))} <small>${esc(t('min_forage_note'))}</small><input class="in" data-act="minfor" value="${st.minForage}"></label>` : ''}
    <h4>${esc(t('requirements'))}</h4><table class="tb sm"><tbody>${reqRows}</tbody></table>
-   <p class="note">${esc(L({ en: 'Source: ' + st.src, ar: 'المصدر: ' + srcAr(st) }))}</p><p class="note">${esc(t('ratio_note'))}. ${esc(t('cf_assump'))}</p></section>`;
+   <p class="note">${esc(L({ en: 'Source: ' + st.src, ar: 'المصدر: ' + srcAr(st) }))}</p><p class="note">${st.basis === 'dm' ? esc(t('dm_basis_note')) : esc(t('ratio_note')) + '. ' + esc(t('cf_assump'))}</p></section>`;
   // center table
   const trs = ING.filter(i => S.ing[i.id].enabled || (f[i.id] || 0) > 0).map(i => {
     const o = S.ing[i.id]; const x = f[i.id] || 0; const pr = o.price; const bnd = bounds()[i.id];
@@ -176,7 +180,7 @@ function helpIngredients(k, low) {
   return ranked.map(x => ingName(x.i));
 }
 function bindingHtml(o) {
-  const name = b => b.k ? (b.kind === 'min-nutrient' ? '≥ ' : '≤ ') + t('p_' + b.k) : (b.kind === 'max' ? ingName(ING.find(i => i.id === b.id)) + ' ≤ max' : b.kind === 'min' ? ingName(ING.find(i => i.id === b.id)) + ' ≥ min' : t('p_capratio'));
+  const name = b => b.k ? (b.kind === 'min-nutrient' ? '≥ ' : '≤ ') + t('p_' + b.k) : (b.kind === 'min-forage' ? t('p_forage') : b.kind === 'max' ? ingName(ING.find(i => i.id === b.id)) + ' ≤ max' : b.kind === 'min' ? ingName(ING.find(i => i.id === b.id)) + ' ≥ min' : t('p_capratio'));
   const rows = o.binding.map(b => `<tr><td>${esc(name(b))}</td><td class="n">${fx(b.dual, 3)}</td></tr>`).join('');
   const unused = ING.filter(i => S.ing[i.id].enabled && (S.formula[i.id] || 0) < 0.0005).map(i => ingName(i)).join('، ') || '-';
   return `<section class="card"><h3>${esc(t('binding'))}</h3><p class="note">${esc(t('shadow_note'))} (${esc(curLabel())}/MT)</p><table class="tb sm"><tbody>${rows}</tbody></table><p class="note"><b>${esc(t('unused'))}:</b> ${esc(unused)}</p></section>`;
@@ -195,11 +199,11 @@ function viewMat() {
   const rows = ING.map(i => {
     const c = E.composition(i, optP()); const o = S.ing[i.id];
     return `<tr><td><b>${esc(ingName(i))}</b><br><small class="muted">${esc(i.id.toUpperCase())}</small></td><td>${esc(t('cat_' + i.cat))}</td>
-    <td class="n">${fx(c.dm, 1)}</td><td class="n">${fx(c.cp, 1)}</td><td class="n">${fx(c.cf, 1)}</td><td class="n">${fx(c.ee, 1)}</td><td class="n">${fx(c.ca, 2)}</td><td class="n">${fx(c.p, 2)}</td><td class="n">${fx(c.lys, 2)}</td><td class="n">${fx(c.me, 0)}</td>
+    <td class="n">${fx(c.dm, 1)}</td><td class="n">${fx(c.cp, 1)}</td><td class="n">${fx(c.cf, 1)}</td><td class="n">${fx(c.ee, 1)}</td><td class="n">${fx(c.ca, 2)}</td><td class="n">${fx(c.p, 2)}</td><td class="n">${fx(c.lys, 2)}</td><td class="n">${fx(c.me, 0)}</td><td class="n">${fx(i.meR, 2)}</td>
     <td class="n">${fx(o.price, 0)}<br><small class="warnt">${esc(t('pstat_placeholder'))}</small></td><td>${badge(i)}</td><td class="srcc">${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(L({ en: i.src, ar: srcAr(i) }).slice(0, 140))}</a>` : esc(L({ en: i.src, ar: srcAr(i) }).slice(0, 220))}</td></tr>`;
   }).join('');
   return `<section class="card"><h3>${esc(t('mat_title'))} (${ING.length})</h3><p class="note">${esc(L({ en: 'All values are per kg as-fed, derived from the source table. Energy = AMEn for broilers (MJ/kg DM x 239.006 x DM). Origin/supplier-specific lab values can be added later.', ar: 'كل القيم لكل كجم كما هو، محسوبة من جدول المصدر. الطاقة = AMEn للدجاج اللاحم (ميجاجول/كجم مادة جافة × 239.006 × المادة الجافة). يمكن لاحقاً إضافة تحاليل المعمل حسب المنشأ والمورد.' }))}</p>
-  <div class="scroll"><table class="tb sm"><thead><tr><th>${esc(t('ingredient'))}</th><th>${esc(t('category'))}</th><th>DM%</th><th>CP%</th><th>CF%</th><th>EE%</th><th>Ca%</th><th>P%</th><th>Lys%</th><th>ME kcal/kg</th><th>${esc(t('price'))}</th><th>${esc(t('verification'))}</th><th>${esc(t('source'))}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  <div class="scroll"><table class="tb sm"><thead><tr><th>${esc(t('ingredient'))}</th><th>${esc(t('category'))}</th><th>DM%</th><th>CP%</th><th>CF%</th><th>EE%</th><th>Ca%</th><th>P%</th><th>Lys%</th><th>ME kcal/kg</th><th>ME rum.<br><small class="muted">Mcal/kg DM</small></th><th>${esc(t('price'))}</th><th>${esc(t('verification'))}</th><th>${esc(t('source'))}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 function viewReq() {
   const sps = D.reqSpecies || [{ id: 'poultry', en: 'Poultry', ar: '\u062f\u0648\u0627\u062c\u0646', cols: [], formulable: true }];
@@ -376,7 +380,12 @@ function viewSrc() {
     'الاحتياجات: NRC 1994 (دواجن) عبر جداول Merck Veterinary Manual وPoultry Hub. ما لم يُتحقق منه موضّح (طاقة وصوديوم البياض).',
     'البلطي: جداول FAO AFFRIS للبلطي النيلي، الجدولان 2 و3 (البروتين والأحماض الأمينية والدهن والألياف والمعادن). قيم الأحماض الأمينية المعروضة هي النسبة المنشورة من البروتين مضروبة في البروتين الخام للمرحلة.',
     'أبقار الحلوب: NASEM 2021، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين). أبقار التسمين: جدول NRC 1984 عبر دليل منتج الأبقار بجامعة ولاية أوريجون. الأغنام: NRC 1985 عبر خدمة الإرشاد بجامعة ولاية أوريجون، مع تحويل الكالسيوم والفوسفور من جرام/يوم إلى نسبة من المادة الجافة المأكولة.',
-    'احتياجات البلطي والأبقار والأغنام معروضة للمرجعية فقط. التكوين بأقل تكلفة يبقى للدواجن حتى تحصل كل أنواع على قيمة طاقة خاصة بها لكل مادة علف (TDN للمجترات والطاقة القابلة للهضم للأسماك).',
+    'طاقة المجترات: الطاقة الأيضية بميجاجول/كجم مادة جافة من Feedipedia، محوّلة إلى ميجاكالوري/كجم مادة جافة بالقسمة على 4.184. كسب بذرة القطن ليس له قيمة منشورة لطاقة المجترات، فاستُخدمت 11.8 ميجاكالوري موسومة كمشتقة. طاقة الأغنام محسوبة من TDN (TDN × 0.04409 × 0.82) وموسومة كمشتقة.',
+    'المواد الخشنة والمنتجات الثانوية (المرحلة الرابعة): دريس البرسيم المصري ودريس الفصة وسيلاج الذرة وقش القمح وقش الأرز المعالج باليوريا ومولاس القصب وكسب جلوتين الذرة وقشور فول الصويا، ولكل مادة رابط صفحتها في Feedipedia. القيم متوسطات عالمية وليست تحاليل لمادتك.',
+    'احتياجات المجترات منشورة لكل كجم من المادة الجافة في العليقة، لذلك يضربها المحسّن في المادة الجافة للتركيبة ويكرر حتى تثبت القيمة. نسب المكونات والأسعار تبقى على أساس طازج.',
+    'أدنى نسبة مواد خشنة (40% حلوب، 20% تسمين، 30% أغنام) والحد الأقصى للكالسيوم 1.0% مادة جافة افتراضات قابلة للتعديل للعرض وليست احتياجات منشورة. NRC وNASEM لا يحددان حداً أقصى للكالسيوم.',
+    'التكوين بأقل تكلفة متاح للدواجن وأبقار الحلوب والتسمين والأغنام. احتياجات البلطي للمرجعية فقط حتى تتوفر قيمة طاقة قابلة للهضم لكل مادة علف للأسماك.',
+    'غير مُمثّل للمجترات بعد: البروتين المتحلل وغير المتحلل في الكرش (RDP/RUP)، والألياف الفعالة وطول الجزيئات، وصافي طاقة اللبن NEL بدلاً من الطاقة الأيضية. النتيجة نقطة بداية بأقل تكلفة لأخصائي تغذية وليست عليقة نهائية.',
     'الفوسفور المتاح: الفوسفور الكلي × 0.35 للمواد النباتية (NRC: الأشكال المهضومة عادة 30 إلى 40% من الكلي) و100% للمنتجات الحيوانية والمعادن. قابل للتعديل.',
     'الحدود القصوى للإضافة وحد الألياف ونسبة الاحتواء الثابتة للبريمكس: افتراضات قابلة للتعديل وليست من NRC.',
     'الأسعار: أرقام مبدئية للتجربة فقط وليست أسعار سوق. أدخل عروض أسعارك الفعلية قبل الاعتماد على أي نتيجة.',
@@ -390,7 +399,12 @@ function viewSrc() {
     'Requirements: NRC 1994 poultry via Merck Veterinary Manual and Poultry Hub tables. Anything not re-verified is flagged (layer ME and sodium).',
     'Tilapia: FAO AFFRIS Nile tilapia tables 2 and 3 (protein, amino acids, lipid, fibre, minerals). Amino acid values shown are the published % of protein multiplied by the stage crude protein.',
     'Dairy cattle: NASEM 2021 Nutrient Requirements of Dairy Cattle, 8th revised edition, Table 21-1 (Holstein). Beef cattle: NRC 1984 table via the OSU Cattle Producer Handbook. Sheep: NRC 1985 via OSU Extension, with calcium and phosphorus converted from g/day to % of dry-matter intake.',
-    'Tilapia, dairy, beef and sheep requirements are shown for reference only. Least-cost formulation stays poultry until each species has its own energy value per ingredient (TDN for ruminants, digestible energy for fish).',
+    'Ruminant energy: ME in MJ/kg dry matter from Feedipedia, converted to Mcal/kg DM by dividing by 4.184. Cottonseed meal has no published ruminant ME, so 11.8 Mcal is marked derived. Sheep ME is computed from TDN (TDN x 0.04409 x 0.82) and flagged derived.',
+    'Forages and by-products (stage 4): berseem clover hay, alfalfa hay, maize silage, wheat straw, urea-treated rice straw, sugarcane molasses, corn gluten feed and soybean hulls, each with its Feedipedia page linked. Values are world averages, not assays of your lot.',
+    'Ruminant requirements are published per kg of diet dry matter, so the optimizer scales them by the formula DM and iterates until DM converges. Ingredient percentages and prices stay as-fed.',
+    'Minimum forage (40% dairy, 20% beef, 30% sheep) and the 1.0% DM calcium maximum are editable assumptions for the demo, not published requirements. NRC and NASEM set no calcium maximum.',
+    'Least-cost formulation is live for poultry, dairy cattle, beef cattle and sheep. Tilapia requirements are shown for reference only until each fish ingredient has a digestible-energy value.',
+    'Not modelled for ruminants yet: rumen-degradable versus undegradable protein (RDP/RUP), effective fibre and particle length, and NEL instead of ME. Results are a least-cost starting point for a nutritionist, not a finished ration.',
     'Available P: total P x 0.35 for plant ingredients (NRC: digestible forms are usually 30 to 40% of total), 100% for animal products and mineral sources. Editable.',
     'Maximum inclusion limits, the crude-fibre cap and the fixed 0.3% premix are assumptions, editable, not NRC values.',
     'Prices: placeholders for demonstration, not market prices. Enter your real quotes before relying on any result.',
@@ -402,17 +416,41 @@ function viewSrc() {
 }
 
 /* ---- Actions ---- */
+function reqScaled(req) {
+  const st = stage();
+  const usable = k => E.CONSTRAINT_KEYS.includes(k) && ING.some(i => E.composition(i, optP())[k] != null);
+  const a = analyseCur(); const f = (st && st.basis === 'dm' && a.dm > 0) ? a.dm / 100 : 1;
+  const out = {};
+  Object.keys(req).forEach(k => {
+    if (!usable(k)) return;
+    const r = req[k] || {};
+    out[k] = { min: r.min != null ? r.min * f : undefined, max: r.max != null ? r.max * f : undefined };
+  });
+  return out;
+}
 function runOpt(extra) {
   const st = stage(); const ings = enabled();
   const b = bounds();
-  const cfg = Object.assign({ ings, bounds: b, req: st.req, prices: prices(), opt: optP(), ratioCaP: st.ratioCaP }, extra || {});
+  const a0 = analyseCur(); const dmf = (st && st.basis === 'dm' && a0.dm > 0) ? a0.dm / 100 : 1;
+  const cfg = Object.assign({ ings, bounds: b, req: reqScaled(st.req), prices: prices(), opt: optP(), ratioCaP: st.ratioCaP, minForage: st.minForage, dmFactor: dmf, forageIds: ING.filter(i => i.cat === 'roughage').map(i => i.id) }, extra || {});
   return E.optimize(cfg);
 }
 function optimizeNow() {
   ensureFormula();
   const before = E.cost(S.manual || S.formula, ING, prices());
-  const r = runOpt();
+  let r = runOpt();
   if (r.status !== 'optimal') { S.opt = { status: r.status }; return; }
+  if (stage().basis === 'dm') {
+    let dmPrev = analyseCur().dm;
+    for (let it = 0; it < 8; it++) {
+      const f1 = {}; ING.forEach(i => f1[i.id] = r.formula[i.id] || 0);
+      S.formula = f1;
+      const dmNow = E.analyse(f1, ING, optP()).dm;
+      const r2 = runOpt(); if (r2.status !== 'optimal') break; r = r2;
+      if (Math.abs(dmNow - dmPrev) < 0.02) break;
+      dmPrev = dmNow;
+    }
+  }
   const f = {}; ING.forEach(i => f[i.id] = r.formula[i.id] || 0);
   S.formula = f; const m0 = compliance(analyseCur(S.manual || f)); S.opt = { status: 'optimal', cost: r.cost, before, binding: r.binding, beforeOk: m0.every(c => c.status === 'ok') };
 }
@@ -510,6 +548,7 @@ document.addEventListener('change', e => {
   else if (a === 'cur') S.currency = v; else if (a === 'basis') S.basis = v; else if (a === 'name') S.name = v;
   else if (a === 'plantp') { if (num > 0 && num <= 1) S.plantP = num; S.opt = null; }
   else if (a === 'req') { const st = stage(); if (!isNaN(num)) st.req[el.dataset.k][el.dataset.b] = num; }
+  else if (a === 'minfor') { const st = stage(); if (!isNaN(num) && num >= 0 && num < 100) { st.minForage = num; S.opt = null; } }
   else if (a === 'en') S.ing[id].enabled = el.checked; else if (a === 'local') S.ing[id].local = el.checked;
   else if (a === 'incl') { if (!isNaN(num) && num >= 0) { S.formula[id] = num; S.opt = null; } }
   else if (a === 'min') { if (!isNaN(num)) S.ing[id].min = num; } else if (a === 'max') { if (!isNaN(num)) S.ing[id].max = num; }

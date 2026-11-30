@@ -1,6 +1,6 @@
 /* Feed formulation engine: nutrient maths + least-cost LP. All values per kg of as-fed diet. */
 (function (root) {
-  const NUT = ['me', 'cp', 'cf', 'ee', 'ash', 'ndf', 'ca', 'p', 'avp', 'na', 'cl', 'lys', 'met', 'cys', 'metcys', 'thr', 'trp', 'val'];
+  const NUT = ['me', 'mer', 'cp', 'cf', 'ee', 'ash', 'ndf', 'ca', 'p', 'avp', 'na', 'cl', 'lys', 'met', 'cys', 'metcys', 'thr', 'trp', 'val'];
   const MJ2KCAL = 239.006;
   // returns as-fed composition. null = value not reported by the source (kept distinct from zero)
   function composition(ing, opt) {
@@ -24,6 +24,7 @@
     out.na = ing.na == null ? null : ing.na / 10 * f;
     out.cl = null;
     out.me = ing.ame == null ? null : ing.ame * MJ2KCAL * f;
+    out.mer = ing.meR == null ? null : ing.meR * f;
     ['lys', 'met', 'cys', 'thr', 'trp', 'val'].forEach(k => out[k] = ing[k] == null || out.cp == null ? null : out.cp * ing[k] / 100);
     out.metcys = out.met != null && out.cys != null ? out.met + out.cys : null;
     return out;
@@ -48,7 +49,7 @@
     let s = 0; ings.forEach(i => { s += (formula[i.id] || 0) / 100 * (prices[i.id] != null ? prices[i.id] : i.price); });
     return s; // per MT
   }
-  const CONSTRAINT_KEYS = ['me', 'cp', 'lys', 'met', 'metcys', 'thr', 'trp', 'val', 'ca', 'avp', 'na', 'cf', 'ee'];
+  const CONSTRAINT_KEYS = ['me', 'mer', 'cp', 'lys', 'met', 'metcys', 'thr', 'trp', 'val', 'ca', 'avp', 'p', 'na', 'cf', 'ee', 'ndf'];
   /* cfg: {ings (enabled candidates), bounds:{id:{min,max}}, req:{k:{min,max}}, prices, opt, ratioCaP, margin (fraction), extra:{k:delta}} */
   function optimize(cfg) {
     const ings = cfg.ings, n = ings.length;
@@ -72,6 +73,10 @@
     });
     // rows above: sum_j x_j * c_jk /100 >= req  ->  scale: sum x_j c_jk >= req*100. fix scaling here
     rows.forEach((r, i) => { const m = meta[i]; if (m.kind === 'min-nutrient' || m.kind === 'max-nutrient') r.b = r.b * 100; });
+    if (cfg.minForage != null && cfg.forageIds && cfg.forageIds.length) {
+      const a = ings.map(i => cfg.forageIds.includes(i.id) ? 1 : 0);
+      rows.push({ a, t: '>=', b: cfg.minForage * (cfg.dmFactor || 1) }); meta.push({ kind: 'min-forage' });
+    }
     if (cfg.ratioCaP) {
       const a = comp.map(c => (c.ca || 0) - cfg.ratioCaP * (c.avp || 0));
       rows.push({ a, t: '<=', b: 0 }); meta.push({ kind: 'ratio' });

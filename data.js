@@ -31,7 +31,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/556"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/556",
+   "meR": 3.25
   },
   {
    "id": "wheat",
@@ -64,7 +65,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/223"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/223",
+   "meR": 3.13
   },
   {
    "id": "barley",
@@ -97,7 +99,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/227"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/227",
+   "meR": 2.96
   },
   {
    "id": "sorghum",
@@ -130,7 +133,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/224"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/224",
+   "meR": 3.23
   },
   {
    "id": "rice",
@@ -163,7 +167,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/24397"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/24397",
+   "meR": 3.2
   },
   {
    "id": "cassava",
@@ -196,7 +201,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/527"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/527",
+   "meR": 2.92
   },
   {
    "id": "wbran",
@@ -229,7 +235,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/726"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/726",
+   "meR": 2.63
   },
   {
    "id": "sbm44",
@@ -262,7 +269,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11682"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11682",
+   "meR": 3.15
   },
   {
    "id": "sbm48",
@@ -295,7 +303,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/26068"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/26068",
+   "meR": 3.18
   },
   {
    "id": "fullfat",
@@ -328,7 +337,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12627"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12627",
+   "meR": 3.68
   },
   {
    "id": "rape",
@@ -361,7 +371,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12503"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12503",
+   "meR": 2.65
   },
   {
    "id": "sunf",
@@ -394,7 +405,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12663"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12663",
+   "meR": 2.17
   },
   {
    "id": "cotton",
@@ -427,7 +439,9 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/550"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/550",
+   "meR": 2.82,
+   "meRsrc": "derived"
   },
   {
    "id": "fish50",
@@ -460,7 +474,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 1,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11686"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11686",
+   "meR": 2.72
   },
   {
    "id": "fish70",
@@ -493,7 +508,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 1,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11685"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11685",
+   "meR": 3.42
   },
   {
    "id": "cgm",
@@ -526,7 +542,8 @@ window.FFI_DATA={
    "priceStatus": "placeholder",
    "pFrac": 0.35,
    "ameEq": true,
-   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12288"
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12288",
+   "meR": 3.97
   },
   {
    "id": "limestone",
@@ -544,7 +561,8 @@ window.FFI_DATA={
    "price": 40,
    "priceStatus": "placeholder",
    "pFrac": null,
-   "srcAr": "Feedipedia (node/59): حجر جيري كالسيتي يحتوي 36-38% كالسيوم (المتوسط 37%)"
+   "srcAr": "Feedipedia (node/59): حجر جيري كالسيتي يحتوي 36-38% كالسيوم (المتوسط 37%)",
+   "meR": 0.0
   },
   {
    "id": "dcp",
@@ -564,7 +582,8 @@ window.FFI_DATA={
    "price": 520,
    "priceStatus": "placeholder",
    "pFrac": 0.35,
-   "srcAr": "Feedipedia (node/13729): ثنائي فوسفات الكالسيوم 24% كالسيوم و20% فوسفور. الفوسفور مُفترض متاح بالكامل"
+   "srcAr": "Feedipedia (node/13729): ثنائي فوسفات الكالسيوم 24% كالسيوم و20% فوسفور. الفوسفور مُفترض متاح بالكامل",
+   "meR": 0.0
   },
   {
    "id": "salt",
@@ -583,7 +602,8 @@ window.FFI_DATA={
    "price": 90,
    "priceStatus": "placeholder",
    "pFrac": 0.35,
-   "srcAr": "محسوب من الكتل الذرية (Na 22.99، Cl 35.45). ملح نقي: عدّل لو درجة المورد أقل"
+   "srcAr": "محسوب من الكتل الذرية (Na 22.99، Cl 35.45). ملح نقي: عدّل لو درجة المورد أقل",
+   "meR": 0.0
   },
   {
    "id": "bicarb",
@@ -601,7 +621,8 @@ window.FFI_DATA={
    "price": 300,
    "priceStatus": "placeholder",
    "pFrac": 0.35,
-   "srcAr": "محسوب من الكتل الذرية (NaHCO3). منتج نقي مُفترض"
+   "srcAr": "محسوب من الكتل الذرية (NaHCO3). منتج نقي مُفترض",
+   "meR": 0.0
   },
   {
    "id": "lys",
@@ -619,7 +640,8 @@ window.FFI_DATA={
    "price": 1700,
    "priceStatus": "placeholder",
    "pFrac": 0.35,
-   "srcAr": "محسوب: نقاء 98.5% × 146.19/182.65 = 78.8% ليسين. أكّد بشهادة تحليل المورد. لا يُحسب له بروتين (تحفظاً)"
+   "srcAr": "محسوب: نقاء 98.5% × 146.19/182.65 = 78.8% ليسين. أكّد بشهادة تحليل المورد. لا يُحسب له بروتين (تحفظاً)",
+   "meR": 0.0
   },
   {
    "id": "met",
@@ -637,7 +659,8 @@ window.FFI_DATA={
    "price": 3200,
    "priceStatus": "placeholder",
    "pFrac": 0.35,
-   "srcAr": "مواصفة تجارية شائعة (99% دي إل-ميثيونين). غير مؤكدة: أكّدها بشهادة تحليل المورد"
+   "srcAr": "مواصفة تجارية شائعة (99% دي إل-ميثيونين). غير مؤكدة: أكّدها بشهادة تحليل المورد",
+   "meR": 0.0
   },
   {
    "id": "thr",
@@ -655,7 +678,8 @@ window.FFI_DATA={
    "price": 2000,
    "priceStatus": "placeholder",
    "pFrac": 0.35,
-   "srcAr": "مواصفة تجارية شائعة (98.5% ل-ثريونين). غير مؤكدة: أكّدها بشهادة تحليل المورد"
+   "srcAr": "مواصفة تجارية شائعة (98.5% ل-ثريونين). غير مؤكدة: أكّدها بشهادة تحليل المورد",
+   "meR": 0.0
   },
   {
    "id": "soyoil",
@@ -730,7 +754,272 @@ window.FFI_DATA={
    "price": 2200,
    "priceStatus": "placeholder",
    "pFrac": 0.35,
-   "srcAr": "افتراض: إضافة ثابتة 0.3% دون احتساب عناصر غذائية (تركيب البريمكس يختلف بين الموردين: أضف قيم المورد ليُحتسب)"
+   "srcAr": "افتراض: إضافة ثابتة 0.3% دون احتساب عناصر غذائية (تركيب البريمكس يختلف بين الموردين: أضف قيم المورد ليُحتسب)",
+   "meR": 0.0
+  },
+  {
+   "id": "berseem_hay",
+   "cat": "roughage",
+   "en": "Berseem clover hay (Egyptian clover)",
+   "ar": "دريس البرسيم المصري",
+   "dm": 88.6,
+   "cp": 15.7,
+   "cf": 26.9,
+   "ee": 2.4,
+   "ash": 13.7,
+   "ndf": 49.3,
+   "ca": 2.19,
+   "p": 0.26,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 1.98,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/11852",
+   "url": "https://www.feedipedia.org/node/11852",
+   "status": "reference",
+   "max": 40,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11852"
+  },
+  {
+   "id": "alfalfa_hay",
+   "cat": "roughage",
+   "en": "Alfalfa hay",
+   "ar": "دريس الفصة (البرسيم الحجازي)",
+   "dm": 89.4,
+   "cp": 18.2,
+   "cf": 28.9,
+   "ee": 2.1,
+   "ash": 10.7,
+   "ndf": 44.8,
+   "ca": 1.68,
+   "p": 0.26,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 2.01,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/11743",
+   "url": "https://www.feedipedia.org/node/11743",
+   "status": "reference",
+   "max": 40,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11743"
+  },
+  {
+   "id": "maize_silage",
+   "cat": "roughage",
+   "en": "Maize silage",
+   "ar": "سيلاج الذرة",
+   "dm": 23.5,
+   "cp": 8.0,
+   "cf": 23.6,
+   "ee": 2.6,
+   "ash": 4.8,
+   "ndf": 49.3,
+   "ca": 0.21,
+   "p": 0.19,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 2.51,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/13883",
+   "url": "https://www.feedipedia.org/node/13883",
+   "status": "reference",
+   "max": 60,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/13883"
+  },
+  {
+   "id": "wheat_straw",
+   "cat": "roughage",
+   "en": "Wheat straw",
+   "ar": "قش القمح",
+   "dm": 91.0,
+   "cp": 4.2,
+   "cf": 41.5,
+   "ee": 1.4,
+   "ash": 6.7,
+   "ndf": 77.5,
+   "ca": 0.48,
+   "p": 0.07,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 1.63,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/12758",
+   "url": "https://www.feedipedia.org/node/12758",
+   "status": "reference",
+   "max": 30,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12758"
+  },
+  {
+   "id": "rice_straw",
+   "cat": "roughage",
+   "en": "Rice straw, urea-treated (ammoniated)",
+   "ar": "قش الأرز المعالج باليوريا",
+   "dm": 94.0,
+   "cp": 7.9,
+   "cf": 34.2,
+   "ee": 1.3,
+   "ash": 19.3,
+   "ndf": 68.6,
+   "ca": 0.32,
+   "p": 0.15,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 1.72,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/11647",
+   "url": "https://www.feedipedia.org/node/11647",
+   "status": "reference",
+   "max": 30,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/11647"
+  },
+  {
+   "id": "molasses",
+   "cat": "energy",
+   "en": "Sugarcane molasses",
+   "ar": "مولاس قصب السكر",
+   "dm": 73.0,
+   "cp": 5.5,
+   "cf": 0.1,
+   "ee": 1.0,
+   "ash": 14.6,
+   "ndf": 0.8,
+   "ca": 0.92,
+   "p": 0.07,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 2.29,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/561",
+   "url": "https://www.feedipedia.org/node/561",
+   "status": "reference",
+   "max": 15,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/561"
+  },
+  {
+   "id": "cgf",
+   "cat": "protein",
+   "en": "Corn gluten feed",
+   "ar": "جلوتين فيد الذرة",
+   "dm": 88.3,
+   "cp": 21.7,
+   "cf": 8.3,
+   "ee": 3.4,
+   "ash": 6.9,
+   "ndf": 39.6,
+   "ca": 0.16,
+   "p": 1.02,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 2.92,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/714",
+   "url": "https://www.feedipedia.org/node/714",
+   "status": "reference",
+   "max": 30,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/714"
+  },
+  {
+   "id": "sbh",
+   "cat": "roughage",
+   "en": "Soybean hulls",
+   "ar": "قشور فول الصويا",
+   "dm": 89.1,
+   "cp": 13.1,
+   "cf": 38.9,
+   "ee": 2.2,
+   "ash": 5.2,
+   "ndf": 64.4,
+   "ca": 0.55,
+   "p": 0.16,
+   "na": 0,
+   "lys": null,
+   "met": null,
+   "cys": null,
+   "thr": null,
+   "trp": null,
+   "val": null,
+   "ame": null,
+   "ameType": "",
+   "meR": 2.75,
+   "src": "Feedipedia (INRA/CIRAD/AFZ/FAO) https://www.feedipedia.org/node/12623",
+   "url": "https://www.feedipedia.org/node/12623",
+   "status": "reference",
+   "max": 25,
+   "min": 0,
+   "price": 200,
+   "priceStatus": "placeholder",
+   "pFrac": 0.35,
+   "srcAr": "Feedipedia (INRA وCIRAD وAFZ وFAO): https://www.feedipedia.org/node/12623"
   }
  ],
  "stages": [
@@ -967,7 +1256,7 @@ window.FFI_DATA={
      "min": 10
     },
     "ca": {
-     "max": 0.7
+     "max": 1.0
     },
     "p": {
      "min": 0.8
@@ -1026,7 +1315,8 @@ window.FFI_DATA={
     "trp": "derived",
     "val": "derived",
     "metcys": "derived",
-    "phe": "derived"
+    "phe": "derived",
+    "caMax": "assumption"
    }
   },
   {
@@ -1047,7 +1337,7 @@ window.FFI_DATA={
      "min": 10
     },
     "ca": {
-     "max": 0.7
+     "max": 1.0
     },
     "p": {
      "min": 0.8
@@ -1106,7 +1396,8 @@ window.FFI_DATA={
     "trp": "derived",
     "val": "derived",
     "metcys": "derived",
-    "phe": "derived"
+    "phe": "derived",
+    "caMax": "assumption"
    }
   },
   {
@@ -1127,7 +1418,7 @@ window.FFI_DATA={
      "min": 10
     },
     "ca": {
-     "max": 0.7
+     "max": 1.0
     },
     "p": {
      "min": 0.8
@@ -1186,7 +1477,8 @@ window.FFI_DATA={
     "trp": "derived",
     "val": "derived",
     "metcys": "derived",
-    "phe": "derived"
+    "phe": "derived",
+    "caMax": "assumption"
    }
   },
   {
@@ -1207,7 +1499,7 @@ window.FFI_DATA={
      "min": 10
     },
     "ca": {
-     "max": 0.7
+     "max": 1.0
     },
     "p": {
      "min": 0.8
@@ -1266,7 +1558,8 @@ window.FFI_DATA={
     "trp": "derived",
     "val": "derived",
     "metcys": "derived",
-    "phe": "derived"
+    "phe": "derived",
+    "caMax": "assumption"
    }
   },
   {
@@ -1287,7 +1580,7 @@ window.FFI_DATA={
      "min": 10
     },
     "ca": {
-     "max": 0.7
+     "max": 1.0
     },
     "p": {
      "min": 0.8
@@ -1346,7 +1639,8 @@ window.FFI_DATA={
     "trp": "derived",
     "val": "derived",
     "metcys": "derived",
-    "phe": "derived"
+    "phe": "derived",
+    "caMax": "assumption"
    }
   },
   {
@@ -1356,20 +1650,18 @@ window.FFI_DATA={
    "ar": "بقرة حلوب، بطن أول، 15 يوم حليب، 33 كجم لبن",
    "intake": "20.8 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 16.2
-    },
-    "me": {
-     "min": 2.39
     },
     "ndf": {
      "min": 25,
      "max": 33
     },
     "ca": {
-     "min": 0.57
+     "min": 0.57,
+     "max": 1.0
     },
     "p": {
      "min": 0.35
@@ -1385,11 +1677,18 @@ window.FFI_DATA={
     },
     "nel": {
      "min": 1.58
+    },
+    "mer": {
+     "min": 2.39
     }
    },
    "src": "NASEM 2021, Nutrient Requirements of Dairy Cattle 8th rev. ed., Table 21-1 (Holstein), diet dry matter basis",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK600587/",
-   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة"
+   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة",
+   "minForage": 40,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "dairy_mid",
@@ -1398,20 +1697,18 @@ window.FFI_DATA={
    "ar": "بقرة حلوب، بطن أول، 150 يوم حليب، 39 كجم لبن",
    "intake": "23.9 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 16.0
-    },
-    "me": {
-     "min": 2.61
     },
     "ndf": {
      "min": 25,
      "max": 33
     },
     "ca": {
-     "min": 0.57
+     "min": 0.57,
+     "max": 1.0
     },
     "p": {
      "min": 0.35
@@ -1427,11 +1724,18 @@ window.FFI_DATA={
     },
     "nel": {
      "min": 1.72
+    },
+    "mer": {
+     "min": 2.61
     }
    },
    "src": "NASEM 2021, Nutrient Requirements of Dairy Cattle 8th rev. ed., Table 21-1 (Holstein), diet dry matter basis",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK600587/",
-   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة"
+   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة",
+   "minForage": 40,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "dairy_late",
@@ -1440,20 +1744,18 @@ window.FFI_DATA={
    "ar": "بقرة حلوب، بالغة، 200 يوم حليب، 43 كجم لبن",
    "intake": "27.4 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 17.5
-    },
-    "me": {
-     "min": 2.6
     },
     "ndf": {
      "min": 25,
      "max": 33
     },
     "ca": {
-     "min": 0.58
+     "min": 0.58,
+     "max": 1.0
     },
     "p": {
      "min": 0.35
@@ -1469,11 +1771,18 @@ window.FFI_DATA={
     },
     "nel": {
      "min": 1.73
+    },
+    "mer": {
+     "min": 2.6
     }
    },
    "src": "NASEM 2021, Nutrient Requirements of Dairy Cattle 8th rev. ed., Table 21-1 (Holstein), diet dry matter basis",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK600587/",
-   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة"
+   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة",
+   "minForage": 40,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "dairy_dry",
@@ -1482,20 +1791,18 @@ window.FFI_DATA={
    "ar": "بقرة حلوب، جافة، 60-21 يوم قبل الولادة",
    "intake": "13.9 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 11.9
-    },
-    "me": {
-     "min": 1.93
     },
     "ndf": {
      "min": 25,
      "max": 33
     },
     "ca": {
-     "min": 0.31
+     "min": 0.31,
+     "max": 1.0
     },
     "p": {
      "min": 0.19
@@ -1511,11 +1818,18 @@ window.FFI_DATA={
     },
     "nel": {
      "min": 1.28
+    },
+    "mer": {
+     "min": 1.93
     }
    },
    "src": "NASEM 2021, Nutrient Requirements of Dairy Cattle 8th rev. ed., Table 21-1 (Holstein), diet dry matter basis",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK600587/",
-   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة"
+   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة",
+   "minForage": 40,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "dairy_closeup",
@@ -1524,20 +1838,18 @@ window.FFI_DATA={
    "ar": "بقرة حلوب، قرب الولادة، أقل من 21 يوم",
    "intake": "12.3 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 14.3
-    },
-    "me": {
-     "min": 2.25
     },
     "ndf": {
      "min": 25,
      "max": 33
     },
     "ca": {
-     "min": 0.39
+     "min": 0.39,
+     "max": 1.0
     },
     "p": {
      "min": 0.21
@@ -1553,11 +1865,18 @@ window.FFI_DATA={
     },
     "nel": {
      "min": 1.49
+    },
+    "mer": {
+     "min": 2.25
     }
    },
    "src": "NASEM 2021, Nutrient Requirements of Dairy Cattle 8th rev. ed., Table 21-1 (Holstein), diet dry matter basis",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK600587/",
-   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة"
+   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة",
+   "minForage": 40,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "dairy_heifer",
@@ -1566,20 +1885,18 @@ window.FFI_DATA={
    "ar": "عجلة حلوب، 330 كجم، نمو 0.8 كجم/يوم",
    "intake": "8.5 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 12.6
-    },
-    "me": {
-     "min": 1.95
     },
     "ndf": {
      "min": 25,
      "max": 33
     },
     "ca": {
-     "min": 0.44
+     "min": 0.44,
+     "max": 1.0
     },
     "p": {
      "min": 0.21
@@ -1592,11 +1909,18 @@ window.FFI_DATA={
     },
     "na": {
      "min": 0.16
+    },
+    "mer": {
+     "min": 1.95
     }
    },
    "src": "NASEM 2021, Nutrient Requirements of Dairy Cattle 8th rev. ed., Table 21-1 (Holstein), diet dry matter basis",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK600587/",
-   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة"
+   "srcAr": "NASEM 2021، احتياجات الأبقار الحلوب، الطبعة الثامنة المنقحة، الجدول 21-1 (هولشتاين)، على أساس المادة الجافة",
+   "minForage": 40,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "beef_calf",
@@ -1605,7 +1929,7 @@ window.FFI_DATA={
    "ar": "عجل تسمين، 136 كجم، نمو 0.68 كجم/يوم",
    "intake": "3.95 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 13.2
@@ -1613,19 +1937,24 @@ window.FFI_DATA={
     "tdn": {
      "min": 63.0
     },
-    "me": {
-     "min": 2.29
-    },
     "ca": {
-     "min": 0.58
+     "min": 0.58,
+     "max": 1.0
     },
     "p": {
      "min": 0.28
+    },
+    "mer": {
+     "min": 2.29
     }
    },
    "src": "OSU Cattle Producer's Handbook, Nutrient Requirements of Beef Cattle (NRC 1984), Table 1, diet dry matter basis",
    "url": "http://osu-wams-blogs-uploads.s3.amazonaws.com/blogs.dir/2753/files/2016/09/300-Nutrient-Requirements-of-Beef-Cattle.pdf",
-   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة"
+   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة",
+   "minForage": 20,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "beef_grower",
@@ -1634,7 +1963,7 @@ window.FFI_DATA={
    "ar": "عجل تسمين، 227 كجم، نمو 0.91 كجم/يوم",
    "intake": "5.94 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 11.4
@@ -1642,19 +1971,24 @@ window.FFI_DATA={
     "tdn": {
      "min": 67.5
     },
-    "me": {
-     "min": 2.45
-    },
     "ca": {
-     "min": 0.47
+     "min": 0.47,
+     "max": 1.0
     },
     "p": {
      "min": 0.24
+    },
+    "mer": {
+     "min": 2.45
     }
    },
    "src": "OSU Cattle Producer's Handbook, Nutrient Requirements of Beef Cattle (NRC 1984), Table 1, diet dry matter basis",
    "url": "http://osu-wams-blogs-uploads.s3.amazonaws.com/blogs.dir/2753/files/2016/09/300-Nutrient-Requirements-of-Beef-Cattle.pdf",
-   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة"
+   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة",
+   "minForage": 20,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "beef_finisher",
@@ -1663,7 +1997,7 @@ window.FFI_DATA={
    "ar": "عجل تسمين، 318 كجم، نمو 1.36 كجم/يوم",
    "intake": "6.89 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 11.7
@@ -1671,19 +2005,24 @@ window.FFI_DATA={
     "tdn": {
      "min": 85.0
     },
-    "me": {
-     "min": 3.06
-    },
     "ca": {
-     "min": 0.49
+     "min": 0.49,
+     "max": 1.0
     },
     "p": {
      "min": 0.26
+    },
+    "mer": {
+     "min": 3.06
     }
    },
    "src": "OSU Cattle Producer's Handbook, Nutrient Requirements of Beef Cattle (NRC 1984), Table 1, diet dry matter basis",
    "url": "http://osu-wams-blogs-uploads.s3.amazonaws.com/blogs.dir/2753/files/2016/09/300-Nutrient-Requirements-of-Beef-Cattle.pdf",
-   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة"
+   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة",
+   "minForage": 20,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "beef_store",
@@ -1692,7 +2031,7 @@ window.FFI_DATA={
    "ar": "عجل تسمين، 318 كجم، نمو 0.45 كجم/يوم",
    "intake": "7.17 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 8.6
@@ -1700,19 +2039,24 @@ window.FFI_DATA={
     "tdn": {
      "min": 58.5
     },
-    "me": {
-     "min": 2.12
-    },
     "ca": {
-     "min": 0.27
+     "min": 0.27,
+     "max": 1.0
     },
     "p": {
      "min": 0.18
+    },
+    "mer": {
+     "min": 2.12
     }
    },
    "src": "OSU Cattle Producer's Handbook, Nutrient Requirements of Beef Cattle (NRC 1984), Table 1, diet dry matter basis",
    "url": "http://osu-wams-blogs-uploads.s3.amazonaws.com/blogs.dir/2753/files/2016/09/300-Nutrient-Requirements-of-Beef-Cattle.pdf",
-   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة"
+   "srcAr": "دليل منتج الأبقار بجامعة ولاية أوريجون، احتياجات أبقار التسمين (NRC 1984)، الجدول 1، على أساس المادة الجافة",
+   "minForage": 20,
+   "verified": {
+    "caMax": "assumption"
+   }
   },
   {
    "id": "sheep_ewe_maint",
@@ -1721,7 +2065,7 @@ window.FFI_DATA={
    "ar": "نعجة، 70 كجم، حفظ",
    "intake": "1.18 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 9.62
@@ -1730,10 +2074,14 @@ window.FFI_DATA={
      "min": 57.69
     },
     "ca": {
-     "min": 0.212
+     "min": 0.212,
+     "max": 1.0
     },
     "p": {
      "min": 0.204
+    },
+    "mer": {
+     "min": 2.09
     }
    },
    "src": "OSU Extension Service, Nutrient requirements of sheep (NRC 1985), Tables 1 and 3",
@@ -1741,8 +2089,11 @@ window.FFI_DATA={
    "srcAr": "خدمة الإرشاد بجامعة ولاية أوريجون، احتياجات الأغنام (NRC 1985)، الجدولان 1 و3",
    "verified": {
     "ca": "derived",
-    "p": "derived"
-   }
+    "p": "derived",
+    "mer": "derived",
+    "caMax": "assumption"
+   },
+   "minForage": 30
   },
   {
    "id": "sheep_ewe_late_gest",
@@ -1751,7 +2102,7 @@ window.FFI_DATA={
    "ar": "نعجة، 70 كجم، آخر 4 أسابيع حمل (130-150% توأم)",
    "intake": "1.81 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 10.5
@@ -1760,10 +2111,14 @@ window.FFI_DATA={
      "min": 57.5
     },
     "ca": {
-     "min": 0.342
+     "min": 0.342,
+     "max": 1.0
     },
     "p": {
      "min": 0.309
+    },
+    "mer": {
+     "min": 2.08
     }
    },
    "src": "OSU Extension Service, Nutrient requirements of sheep (NRC 1985), Tables 1 and 3",
@@ -1771,8 +2126,11 @@ window.FFI_DATA={
    "srcAr": "خدمة الإرشاد بجامعة ولاية أوريجون، احتياجات الأغنام (NRC 1985)، الجدولان 1 و3",
    "verified": {
     "ca": "derived",
-    "p": "derived"
-   }
+    "p": "derived",
+    "mer": "derived",
+    "caMax": "assumption"
+   },
+   "minForage": 30
   },
   {
    "id": "sheep_ewe_lact_single",
@@ -1781,7 +2139,7 @@ window.FFI_DATA={
    "ar": "نعجة، 70 كجم، أول 6-8 أسابيع رضاعة فردي",
    "intake": "2.50 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 13.27
@@ -1790,10 +2148,14 @@ window.FFI_DATA={
      "min": 65.45
     },
     "ca": {
-     "min": 0.373
+     "min": 0.373,
+     "max": 1.0
     },
     "p": {
      "min": 0.281
+    },
+    "mer": {
+     "min": 2.37
     }
    },
    "src": "OSU Extension Service, Nutrient requirements of sheep (NRC 1985), Tables 1 and 3",
@@ -1801,8 +2163,11 @@ window.FFI_DATA={
    "srcAr": "خدمة الإرشاد بجامعة ولاية أوريجون، احتياجات الأغنام (NRC 1985)، الجدولان 1 و3",
    "verified": {
     "ca": "derived",
-    "p": "derived"
-   }
+    "p": "derived",
+    "mer": "derived",
+    "caMax": "assumption"
+   },
+   "minForage": 30
   },
   {
    "id": "sheep_ewe_lact_twin",
@@ -1811,7 +2176,7 @@ window.FFI_DATA={
    "ar": "نعجة، 70 كجم، أول 6-8 أسابيع رضاعة توأم",
    "intake": "2.81 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 14.84
@@ -1820,10 +2185,14 @@ window.FFI_DATA={
      "min": 64.52
     },
     "ca": {
-     "min": 0.391
+     "min": 0.391,
+     "max": 1.0
     },
     "p": {
      "min": 0.288
+    },
+    "mer": {
+     "min": 2.33
     }
    },
    "src": "OSU Extension Service, Nutrient requirements of sheep (NRC 1985), Tables 1 and 3",
@@ -1831,8 +2200,11 @@ window.FFI_DATA={
    "srcAr": "خدمة الإرشاد بجامعة ولاية أوريجون، احتياجات الأغنام (NRC 1985)، الجدولان 1 و3",
    "verified": {
     "ca": "derived",
-    "p": "derived"
-   }
+    "p": "derived",
+    "mer": "derived",
+    "caMax": "assumption"
+   },
+   "minForage": 30
   },
   {
    "id": "sheep_lamb_finish",
@@ -1841,7 +2213,7 @@ window.FFI_DATA={
    "ar": "حمل تسمين، 50 كجم، نمو 0.20 كجم/يوم",
    "intake": "1.59 kg DM/d",
    "basis": "dm",
-   "formulable": false,
+   "formulable": true,
    "req": {
     "cp": {
      "min": 10.0
@@ -1850,10 +2222,14 @@ window.FFI_DATA={
      "min": 77.14
     },
     "ca": {
-     "min": 0.353
+     "min": 0.353,
+     "max": 1.0
     },
     "p": {
      "min": 0.189
+    },
+    "mer": {
+     "min": 2.79
     }
    },
    "src": "OSU Extension Service, Nutrient requirements of sheep (NRC 1985), Tables 1 and 3",
@@ -1861,8 +2237,11 @@ window.FFI_DATA={
    "srcAr": "خدمة الإرشاد بجامعة ولاية أوريجون، احتياجات الأغنام (NRC 1985)، الجدولان 1 و3",
    "verified": {
     "ca": "derived",
-    "p": "derived"
-   }
+    "p": "derived",
+    "mer": "derived",
+    "caMax": "assumption"
+   },
+   "minForage": 30
   }
  ],
  "reqSpecies": [
@@ -2014,16 +2393,15 @@ window.FFI_DATA={
    "id": "dairy",
    "en": "Dairy cattle",
    "ar": "أبقار الحلوب",
-   "formulable": false,
+   "formulable": true,
    "cols": [
     {
      "k": "cp",
      "u": "%"
     },
     {
-     "k": "me",
-     "u": "Mcal/kg",
-     "lab": "p_me2"
+     "k": "mer",
+     "u": "Mcal/kg"
     },
     {
      "k": "nel",
@@ -2055,8 +2433,8 @@ window.FFI_DATA={
     }
    ],
    "note": {
-    "en": "Holstein cows, NASEM 2021 Table 21-1: predicted nutrient concentrations per kg of diet dry matter for the stated milk yield and dry-matter intake. Formulation for dairy is a later stage: it needs TDN or net energy per ingredient plus a dry-matter intake model.",
-    "ar": "أبقار هولشتاين، جدول NASEM 2021 رقم 21-1: تراكيز العناصر لكل كجم مادة جافة للعليقة عند إنتاج اللبن واستهلاك المادة الجافة المذكورين. تكوين علائق الحلوب مرحلة لاحقة لأنه يحتاج TDN أو الطاقة الصافية لكل مادة علف ونموذج لاستهلاك المادة الجافة."
+    "en": "Holstein cows, NASEM 2021 Table 21-1 (per kg diet dry matter). Least-cost formulation is now live for dairy: it uses ME, CP, Ca, P and an NDF window, with every requirement checked on a dry-matter basis. NEL is shown for reference; the optimizer does not use it.",
+    "ar": "أبقار هولشتاين، جدول NASEM 2021 رقم 21-1 (لكل كجم مادة جافة). التكوين بأقل تكلفة متاح الآن للحلوب: يستخدم الطاقة الأيضية والبروتين والكالسيوم والفوسفور ونطاق NDF، وكل الفحوص على أساس المادة الجافة. عمود NEL للمرجعية ولا يستخدمه المحسن."
    },
    "srcShort": {
     "en": "NASEM 2021, Table 21-1",
@@ -2067,20 +2445,19 @@ window.FFI_DATA={
    "id": "beef",
    "en": "Beef cattle",
    "ar": "أبقار التسمين",
-   "formulable": false,
+   "formulable": true,
    "cols": [
     {
      "k": "cp",
      "u": "%"
     },
     {
-     "k": "tdn",
-     "u": "%"
+     "k": "mer",
+     "u": "Mcal/kg"
     },
     {
-     "k": "me",
-     "u": "Mcal/kg",
-     "lab": "p_me2"
+     "k": "tdn",
+     "u": "%"
     },
     {
      "k": "ca",
@@ -2092,8 +2469,8 @@ window.FFI_DATA={
     }
    ],
    "note": {
-    "en": "Growing and finishing cattle, NRC 1984 table via the OSU Cattle Producer's Handbook. Values are diet dry matter. Formulation for beef is a later stage: it needs TDN per ingredient.",
-    "ar": "أبقار النمو والتسمين، جدول NRC 1984 عبر دليل منتج الأبقار بجامعة ولاية أوريجون. القيم على أساس المادة الجافة. تكوين علائق التسمين مرحلة لاحقة لأنه يحتاج TDN لكل مادة علف."
+    "en": "Growing and finishing cattle, NRC 1984 via the OSU Cattle Producer Handbook (per kg diet dry matter). Formulation is live: ME, CP, Ca and P, checked on a dry-matter basis. TDN is shown for reference.",
+    "ar": "أبقار النمو والتسمين، NRC 1984 عبر دليل منتج الأبقار بجامعة ولاية أوريجون (لكل كجم مادة جافة). التكوين متاح: الطاقة الأيضية والبروتين والكالسيوم والفوسفور، على أساس المادة الجافة. عمود TDN للمرجعية."
    },
    "srcShort": {
     "en": "NRC 1984 via OSU handbook",
@@ -2104,11 +2481,15 @@ window.FFI_DATA={
    "id": "sheep",
    "en": "Sheep",
    "ar": "الأغنام",
-   "formulable": false,
+   "formulable": true,
    "cols": [
     {
      "k": "cp",
      "u": "%"
+    },
+    {
+     "k": "mer",
+     "u": "Mcal/kg"
     },
     {
      "k": "tdn",
@@ -2124,8 +2505,8 @@ window.FFI_DATA={
     }
    ],
    "note": {
-    "en": "Mature ewes and finishing lambs, NRC 1985 via OSU Extension. TDN and protein are as published; calcium and phosphorus are converted from g/day to % of dry-matter intake. Formulation for sheep is a later stage: it needs TDN per ingredient.",
-    "ar": "النعاج البالغة وحملان التسمين، NRC 1985 عبر خدمة الإرشاد بجامعة ولاية أوريجون. TDN والبروتين كما نُشرا؛ الكالسيوم والفوسفور محولان من جرام/يوم إلى نسبة من المادة الجافة المأكولة. تكوين علائق الأغنام مرحلة لاحقة لأنه يحتاج TDN لكل مادة علف."
+    "en": "Mature ewes and finishing lambs, NRC 1985 via OSU Extension. ME is converted from the published TDN (ME = TDN x 0.04409 x 0.82, the NRC conversion), and calcium and phosphorus are converted from g/day to % of dry-matter intake. Formulation is live.",
+    "ar": "النعاج البالغة وحملان التسمين، NRC 1985 عبر خدمة الإرشاد بجامعة ولاية أوريجون. الطاقة الأيضية محولة من TDN المنشور (ME = TDN × 0.04409 × 0.82، تحويل NRC)، والكالسيوم والفوسفور محولان من جرام/يوم إلى نسبة من المادة الجافة المأكولة. التكوين متاح."
    },
    "srcShort": {
     "en": "NRC 1985 via OSU Extension",

@@ -543,7 +543,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, id = el.dataset.id; let v = el.value; const num = parseFloat(String(v).replace(',', '.'));
   ensureFormula();
-  if (a === 'stage') { S.stageId = v; S.opt = null; S.alts = null; }
+  if (a === 'stage') { const prevSp = (stage() || {}).species; S.stageId = v; S.opt = null; S.alts = null; if ((stage() || {}).species !== prevSp) { S.formula = sampleFormula(); S.manual = Object.assign({}, S.formula); } }
   else if (a === 'qty') S.qty = num > 0 ? num : S.qty;
   else if (a === 'cur') S.currency = v; else if (a === 'basis') S.basis = v; else if (a === 'name') S.name = v;
   else if (a === 'plantp') { if (num > 0 && num <= 1) S.plantP = num; S.opt = null; }
